@@ -1,6 +1,6 @@
 # Jinan taxi GPS analysis
 
-This local portfolio package documents Team 03's CISC7204 project, *Urban Traffic Spatiotemporal Feature Extraction and Visualization Based on Taxi GPS Data*. XI YUHANG worked on meeting records and the introductory video and shared lead-development work on cleaning, trip extraction and the dashboard.
+This repository documents Team 03's CISC7204 project, *Urban Traffic Spatiotemporal Feature Extraction and Visualization Based on Taxi GPS Data*. XI YUHANG worked on meeting records and the introductory video and shared lead-development work on cleaning, trip extraction and the dashboard.
 
 ## Research question
 
@@ -8,7 +8,7 @@ Where and when did recorded Jinan taxi pickups concentrate between 12 and 18 Sep
 
 ## Data and permissions
 
-The team proposal identifies a teaching archive supplied through the EEC teaching-data service. The archive includes vehicle identifiers and individual trajectories. This local repository contains a historical aggregate map and a table of 168 dated hourly counts from the team's export. Check the provider's usage terms and the team's permission before publishing team material.
+The team proposal identifies a teaching archive supplied through the EEC teaching-data service. The archive includes vehicle identifiers and individual trajectories. This repository contains the team's aggregate pickup map and 168 dated hourly trip totals. The supplied teaching archive does not specify a public reuse license. For access to the original vehicle-level data, contact the teaching-data provider.
 
 [Dataset source named in the team proposal](https://staticfile.eec-cn.com/dataSet/systemLib/608a355797c6465db0db5b3b76871e60.rar) · [Team 03 upstream project](https://github.com/Zengzr659221/data-science-project/tree/1b50e25f1dc0658a68305396bf1a093cc26e96ff)
 
