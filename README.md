@@ -8,23 +8,38 @@ Where and when did recorded Jinan taxi pickups concentrate between 12 and 18 Sep
 
 ## Data and permissions
 
-The team proposal identifies a teaching archive supplied through the EEC teaching-data service. It describes about 243 million GPS fixes from approximately 7,400 vehicles over seven consecutive days. The archive includes vehicle identifiers and individual trajectories. This package contains only aggregate charts from the team presentation. Confirm the provider's usage terms and the team's permission before publishing the derived images or any team material.
+The team proposal identifies a teaching archive supplied through the EEC teaching-data service. The archive includes vehicle identifiers and individual trajectories. This local repository contains a historical aggregate map and a table of 168 dated hourly counts from the team's export. Check the provider's usage terms and the team's permission before publishing team material.
 
-[Dataset source named in the team proposal](https://staticfile.eec-cn.com/dataSet/systemLib/608a355797c6465db0db5b3b76871e60.rar)
+[Dataset source named in the team proposal](https://staticfile.eec-cn.com/dataSet/systemLib/608a355797c6465db0db5b3b76871e60.rar) · [Team 03 upstream project](https://github.com/Zengzr659221/data-science-project/tree/1b50e25f1dc0658a68305396bf1a093cc26e96ff)
 
 ## Method and findings
 
 The team processed daily files, checked coordinate labels and duplicate coverage, and used the reported occupancy flag to extract trips. The resulting trip, hotspot, road segment and origin-destination tables supported analysis and visualization.
 
 - Observed pickups cluster along central road corridors. The pickup map uses a logarithmic colour scale.
-- The weekday profile shows a stronger dip near 17:00 than the weekend profile. Shift changes are a possible explanation. The comparison alone cannot distinguish reduced taxi supply from reduced demand.
-- This one-week dataset describes observed taxi trips. It does not include unserved demand or establish that patterns hold in other weeks.
+- At 17:00 Beijing time, the averages are 7,566.6 trips per weekday and 9,512.5 per weekend day. The 16:00–17:00 decreases are 19.24% and 8.69%, respectively. At 21:00 the averages converge to about 13,000 trips per day.
+- The dataset covers one week of recorded occupied trips. It provides no observations of unserved demand or driver schedules, so the cause of the afternoon dip remains untested.
 
-The two images in `images/` are extracted from slide 10 of the Team 03 work-in-progress presentation. They are original team figures.
+![Historical pickup map from Team 03, on a logarithmic scale](images/pickups-by-cell.png)
+
+The pickup map comes from slide 10 of the Team 03 work-in-progress presentation. The time-of-day chart was rebuilt from the team's hourly export after peer review. The new annotation describes the dip and states that its cause is untested.
+
+![Weekday and weekend hourly trip averages with the 17:00 dip marked as cause untested](images/weekday-weekend-trips.png)
+
+## Reproduce the weekday and weekend chart
+
+From the project repository directory, run:
+
+```bash
+python -m pip install -r requirements.txt
+python plot_weekday_weekend.py data/JN_TIME_O_WEEK.csv images/weekday-weekend-trips.png
+```
+
+The input is the 168-row hourly export for 12–18 September 2013 in Beijing time. The script verifies that it covers seven consecutive complete days and divides each hourly total by the number of weekdays (five) or weekend days (two). In a separate local notebook check, all 168 counts matched the quarter-hour export, and the 24 hour-of-day totals matched the team's 1,440,875 trip-level records.
 
 ## Reproduce the two analyses from a cleaned trip table
 
-`analyze_trips.py` is a companion script prepared for this portfolio. It reproduces the analysis types from a normalized pickup table. The original team preprocessing pipeline and trip export are not included in this local package, and the figures above came from the team presentation. A run on the actual team export remains to be verified.
+`analyze_trips.py` is a companion script for a normalized pickup table. The team's available trip-level export contains pickup hour, distance and duration. Reproducing the spatial map requires pickup dates and coordinates from a geocoded table.
 
 1. Obtain the cleaned trip table from Team 03's shared project files. Normalize the pickup columns to `pickup_time`, `pickup_lon`, and `pickup_lat`. Use WGS84 decimal degrees and ISO timestamps. Include one row per pickup. Select a complete calendar window represented by the export.
 2. Install dependencies with `python -m pip install -r requirements.txt`.
